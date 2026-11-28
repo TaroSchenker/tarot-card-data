@@ -6,9 +6,13 @@ info:
     Structured data for the 78 tarot cards: names, numbers, suits, ranks, eight
     keywords each, upright and reversed meanings, yes or no answers, elements
     and astrology, plus an image URL for each card from the 1909
-    Rider-Waite-Smith deck (public domain). Two static files, JSON and CSV.
-    No key, no rate limit, CORS open (Access-Control-Allow-Origin: *).
-    Fetch a file once and keep it; it changes only when the data version does.
+    Rider-Waite-Smith deck (public domain). Three JSON endpoints (all cards
+    with filters, one card by id, a random draw) and two static files, JSON
+    and CSV. No key, no rate limit, CORS open (Access-Control-Allow-Origin: *).
+    Lists and single cards are cached for a day; the data changes only when
+    the data version does. Credit Taro's Tarot with a link to
+    https://tarostarot.com/tarot-card-data (the `attribution` field of every
+    answer holds the credit line).
   license:
     name: CC BY 4.0
     url: https://creativecommons.org/licenses/by/4.0/
@@ -22,6 +26,100 @@ servers:
   - url: https://tarostarot.com
 security: []
 paths:
+  /api/tarot-card-data/cards:
+    get:
+      operationId: listTarotCards
+      summary: All 78 cards, or the ones that match the filters
+      description: >-
+        Without parameters, all 78 cards. Filters combine: a card must match
+        every filter given. A filter that matches no card returns an empty
+        list with count 0.
+      parameters:
+        - name: arcana
+          in: query
+          description: Major Arcana (22 cards) or Minor Arcana (56 cards)
+          schema:
+            type: string
+            enum: [major, minor]
+        - name: suit
+          in: query
+          description: Minor Arcana suit (14 cards each)
+          schema:
+            type: string
+            enum: [wands, cups, swords, pentacles]
+        - name: element
+          in: query
+          schema:
+            type: string
+            enum: [fire, water, air, earth]
+        - name: yes_no
+          in: query
+          description: The card's yes or no answer when upright
+          schema:
+            $ref: '#/components/schemas/YesNo'
+      responses:
+        '200':
+          description: The matching cards
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CardList'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /api/tarot-card-data/cards/{id}:
+    get:
+      operationId: getTarotCard
+      summary: One card by its id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The card's id, as in the `id` field
+          schema:
+            type: string
+          examples:
+            major:
+              value: the-fool
+            minor:
+              value: ace-of-cups
+      responses:
+        '200':
+          description: The card
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CardAnswer'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          description: No card has this id
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/tarot-card-data/random:
+    get:
+      operationId: getRandomTarotCard
+      summary: One card drawn at random
+      description: >-
+        A new draw on every request (never cached). Without `reversed`, the
+        orientation is drawn too, upright or reversed with equal chance.
+      parameters:
+        - name: reversed
+          in: query
+          description: true for a reversed card, false for an upright one
+          schema:
+            type: string
+            enum: ['true', 'false']
+      responses:
+        '200':
+          description: The card and its orientation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RandomDraw'
+        '400':
+          $ref: '#/components/responses/BadRequest'
   /tarot-card-data/tarot-cards.json:
     get:
       operationId: getTarotCardsJson
@@ -51,7 +149,91 @@ paths:
               schema:
                 type: string
 components:
+  responses:
+    BadRequest:
+      description: >-
+        A parameter the endpoint does not take, or a value outside the allowed
+        ones. The message names the allowed values.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
   schemas:
+    Licence:
+      type: object
+      description: Sent with every answer from the API
+      required: [version, source, license, license_url, attribution]
+      properties:
+        version:
+          type: string
+          description: The data version
+          example: 1.0.2
+        source:
+          type: string
+          format: uri
+          example: https://tarostarot.com/tarot-card-data
+        license:
+          type: string
+          example: CC BY 4.0
+        license_url:
+          type: string
+          format: uri
+        attribution:
+          type: string
+          description: The credit line to show with the data
+    CardList:
+      allOf:
+        - $ref: '#/components/schemas/Licence'
+        - type: object
+          required: [count, cards]
+          properties:
+            count:
+              type: integer
+              description: The number of cards in `cards`
+            cards:
+              type: array
+              items:
+                $ref: '#/components/schemas/TarotCard'
+    CardAnswer:
+      allOf:
+        - $ref: '#/components/schemas/Licence'
+        - type: object
+          required: [card]
+          properties:
+            card:
+              $ref: '#/components/schemas/TarotCard'
+    RandomDraw:
+      allOf:
+        - $ref: '#/components/schemas/Licence'
+        - type: object
+          required: [orientation, meaning, yes_no, card]
+          properties:
+            orientation:
+              type: string
+              enum: [upright, reversed]
+            meaning:
+              type: string
+              description: The card's meaning in this orientation
+            yes_no:
+              $ref: '#/components/schemas/YesNo'
+            card:
+              $ref: '#/components/schemas/TarotCard'
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, docs]
+          properties:
+            code:
+              type: string
+              enum: [invalid_parameter, unknown_parameter, card_not_found]
+            message:
+              type: string
+            docs:
+              type: string
+              format: uri
     TarotCardData:
       type: object
       required: [title, version, updated, source, license, attribution, cards]

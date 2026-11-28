@@ -16,6 +16,24 @@ Made by [Taro's Tarot](https://tarostarot.com). The page with downloads, field n
 
 Always-current copies: [https://tarostarot.com/tarot-card-data/tarot-cards.json](https://tarostarot.com/tarot-card-data/tarot-cards.json) and [https://tarostarot.com/tarot-card-data/tarot-cards.csv](https://tarostarot.com/tarot-card-data/tarot-cards.csv). Both send `Access-Control-Allow-Origin: *`, so browser code on any site can fetch them. There is no key and no rate limit: fetch the file once and keep it.
 
+## API
+
+For one card, a filtered list or a random draw, without loading the whole file. GET requests, JSON answers, no key, `Access-Control-Allow-Origin: *`. Described in [openapi.yaml](openapi.yaml).
+
+| Endpoint | What it returns |
+| --- | --- |
+| `GET https://tarostarot.com/api/tarot-card-data/cards` | All 78 cards, or only the ones that match `arcana` (`major`, `minor`), `suit` (`wands`, `cups`, `swords`, `pentacles`), `element` (`fire`, `water`, `air`, `earth`) and `yes_no` (`yes`, `no`, `maybe`; the upright answer). Filters combine. |
+| `GET https://tarostarot.com/api/tarot-card-data/cards/{id}` | One card by its id, such as `the-fool` or `ace-of-cups` |
+| `GET https://tarostarot.com/api/tarot-card-data/random` | One card drawn at random, upright or reversed, with the meaning for that orientation. `reversed=true` or `reversed=false` fixes the orientation. |
+
+```sh
+curl "https://tarostarot.com/api/tarot-card-data/cards?suit=cups&yes_no=yes"
+curl "https://tarostarot.com/api/tarot-card-data/cards/the-fool"
+curl "https://tarostarot.com/api/tarot-card-data/random?reversed=false"
+```
+
+Every answer carries the licence and the credit line. A parameter or value the API does not know gets a 400 that names the allowed values; an unknown id gets a 404. Lists and single cards are cached for a day.
+
 ## Install
 
 ```sh
@@ -40,7 +58,7 @@ fool = tarot_card_data.get("the-fool")
 - Zenodo archive, to cite: [doi.org/10.5281/zenodo.24281832](https://doi.org/10.5281/zenodo.24281832) (this DOI always points at the newest version)
 - Hugging Face dataset: [huggingface.co/datasets/tarostarot/tarot-card-data](https://huggingface.co/datasets/tarostarot/tarot-card-data)
 - npm: [npmjs.com/package/tarot-card-data](https://www.npmjs.com/package/tarot-card-data), PyPI: [pypi.org/project/tarot-card-data](https://pypi.org/project/tarot-card-data/)
-- OpenAPI description of the two files: [openapi.yaml](openapi.yaml)
+- OpenAPI description of the API and the two files: [openapi.yaml](openapi.yaml)
 
 ## Fields
 
