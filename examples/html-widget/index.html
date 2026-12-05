@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tarot Card Data — Zero-Build HTML Starter</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #222; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 1rem; }
+    .card img { width: 120px; height: auto; display: block; margin-bottom: .75rem; border-radius: 4px; }
+    .reversed img { transform: rotate(180deg); }
+    button { padding: .6rem 1rem; border-radius: 8px; border: 1px solid #333; background: #111; color: #fff; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>1. Embeddable Daily Card (2 lines of HTML)</h1>
+  <div data-taros-tarot-daily-card><a href="https://tarostarot.com/tarot-card-of-the-day">Daily card by Taro's Tarot</a></div>
+  <script src="https://tarostarot.com/embed/daily-card.js" async></script>
+
+  <h2 style="margin-top:2.5rem;">2. Three-Card Draw via the Open JSON API</h2>
+  <button id="draw" type="button">Draw 3 cards</button>
+  <div id="spread" class="grid"></div>
+
+  <p style="margin-top:2rem;font-size:.875rem;color:#555;">
+    Tarot card data by <a href="https://tarostarot.com/tarot-card-data">Taro's Tarot</a> (CC BY 4.0). Card images: 1909 Rider-Waite-Smith deck (public domain).
+  </p>
+
+  <script>
+    const POSITIONS = ['Past', 'Present', 'Future'];
+    let deckPromise;
+    async function getDeck() {
+      if (!deckPromise) {
+        deckPromise = fetch('https://tarostarot.com/api/tarot-card-data/cards').then((r) => r.json());
+      }
+      return (await deckPromise).cards;
+    }
+    async function drawThree() {
+      const pool = [...(await getDeck())];
+      const out = document.getElementById('spread');
+      out.innerHTML = '';
+      for (let i = 0; i < 3; i++) {
+        const [card] = pool.splice(Math.floor(Math.random() * pool.length), 1);
+        const reversed = Math.random() < 0.5;
+        const el = document.createElement('div');
+        el.className = 'card' + (reversed ? ' reversed' : '');
+        el.innerHTML = `
+          <small>${POSITIONS[i]}</small>
+          <h3><a href="${card.url}">${card.name}${reversed ? ' (Reversed)' : ''}</a></h3>
+          <img src="${card.image}" alt="${card.name}" loading="lazy" />
+          <p>${reversed ? card.reversed : card.upright}</p>
+        `;
+        out.appendChild(el);
+      }
+    }
+    document.getElementById('draw').addEventListener('click', drawThree);
+    drawThree();
+  </script>
+</body>
+</html>

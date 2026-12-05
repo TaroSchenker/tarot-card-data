@@ -5,6 +5,9 @@
   "keywords": [
     "tarot",
     "tarot-cards",
+    "tarot-api",
+    "mcp",
+    "mcp-server",
     "rider-waite-smith",
     "dataset",
     "open-data",
@@ -23,6 +26,9 @@
   "author": "Taro's Tarot (https://tarostarot.com)",
   "main": "index.js",
   "types": "index.d.ts",
+  "bin": {
+    "tarot-card-data-mcp": "mcp/server.mjs"
+  },
   "exports": {
     ".": {
       "types": "./index.d.ts",
@@ -37,7 +43,8 @@
     "index.d.ts",
     "tarot-cards.json",
     "tarot-cards.csv",
-    "openapi.yaml"
+    "openapi.yaml",
+    "mcp/server.mjs"
   ],
   "sideEffects": false
 }

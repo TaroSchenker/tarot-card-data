@@ -34,6 +34,36 @@ curl "https://tarostarot.com/api/tarot-card-data/random?reversed=false"
 
 Every answer carries the licence and the credit line. A parameter or value the API does not know gets a 400 that names the allowed values; an unknown id gets a 404. Lists and single cards are cached for a day.
 
+## MCP Server (Remote HTTP or Offline Stdio)
+
+Connect Claude, Cursor, VS Code, or any Model Context Protocol client with **no API key**:
+
+- **Remote Streamable HTTP endpoint:** `https://tarostarot.com/api/tarot-card-data/mcp`
+- **Offline local stdio server (Node 18+, zero dependencies):** `node mcp/server.mjs`
+
+Tools exposed: `get_tarot_card` (slug or fuzzy name), `search_tarot_cards` (arcana/suit/element/yes_no/query), `draw_tarot_cards` (1–10 unique cards with upright/reversed meanings), and `get_daily_tarot_card` (deterministic UTC Card of the Day).
+
+```json
+{
+  "mcpServers": {
+    "taros-tarot": {
+      "url": "https://tarostarot.com/api/tarot-card-data/mcp"
+    }
+  }
+}
+```
+
+## Starter Templates
+
+- [Discord daily-card webhook bot](examples/discord-bot/) (Node 18+, zero dependencies)
+- [Obsidian Daily Note Templater snippet](examples/obsidian-daily-card/)
+- [Zero-build HTML daily widget + 3-card draw demo](examples/html-widget/index.html)
+- [Migrating from the retired Heroku `rws-cards-api`](examples/heroku-rws-migration.md)
+
+## Companion Open Research
+
+- [What People Ask the Tarot (2026 study + CSV, CC BY 4.0)](https://tarostarot.com/what-people-ask-tarot) — aggregate question categories, love themes, and spread shares across 34,212 saved readings.
+
 ## Install
 
 ```sh
