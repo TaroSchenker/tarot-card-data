@@ -1,7 +1,7 @@
 {
   "title": "Tarot card data: all 78 cards",
-  "version": "1.0.2",
-  "updated": "2026-11-20",
+  "version": "1.0.3",
+  "updated": "2026-12-13",
   "source": "https://tarostarot.com/tarot-card-data",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
@@ -1683,7 +1683,7 @@
         "sign": null,
         "decan": null,
         "dates": null,
-        "elemental_dignity": "Air of Water"
+        "elemental_dignity": "Fire of Water"
       },
       "image": "https://cdn.tarostarot.com/cards/Cups12.webp",
       "url": "https://tarostarot.com/tarot-cards/knight-of-cups"
@@ -1753,7 +1753,7 @@
         "sign": null,
         "decan": null,
         "dates": null,
-        "elemental_dignity": "Fire of Water"
+        "elemental_dignity": "Air of Water"
       },
       "image": "https://cdn.tarostarot.com/cards/Cups14.webp",
       "url": "https://tarostarot.com/tarot-cards/king-of-cups"

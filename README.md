@@ -41,7 +41,7 @@ Connect Claude, Cursor, VS Code, or any Model Context Protocol client with **no 
 - **Remote Streamable HTTP endpoint:** `https://tarostarot.com/api/tarot-card-data/mcp`
 - **Offline local stdio server (Node 18+, zero dependencies):** `node mcp/server.mjs`
 
-Tools exposed: `get_tarot_card` (slug or fuzzy name), `search_tarot_cards` (arcana/suit/element/yes_no/query), `draw_tarot_cards` (1–10 unique cards with upright/reversed meanings), and `get_daily_tarot_card` (deterministic UTC Card of the Day).
+Tools exposed: `get_tarot_card` (slug or fuzzy name), `search_tarot_cards` (arcana/suit/element/yes_no/query), `draw_tarot_cards` (1-10 unique cards with upright/reversed meanings), and `get_daily_tarot_card` (deterministic UTC Card of the Day).
 
 ```json
 {
@@ -62,7 +62,7 @@ Tools exposed: `get_tarot_card` (slug or fuzzy name), `search_tarot_cards` (arca
 
 ## Companion Open Research
 
-- [What People Ask the Tarot (2026 study + CSV, CC BY 4.0)](https://tarostarot.com/what-people-ask-tarot) — aggregate question categories, love themes, and spread shares across 34,212 saved readings.
+- [What People Ask the Tarot (2026 study + CSV, CC BY 4.0)](https://tarostarot.com/what-people-ask-tarot) — aggregate question categories, love themes, and spread shares across saved readings.
 
 ## Install
 
@@ -190,4 +190,4 @@ Paste this where the card should appear. One cached script, no cookies, no track
 
 - **Card images**: public domain. See [LICENSE](LICENSE) for where the scans come from.
 
-Data version 1.0.2 (2026-11-20). Exported from https://tarostarot.com; the page above always has the current version.
+Data version 1.0.3 (2026-12-13). Exported from https://tarostarot.com; the page above always has the current version.
