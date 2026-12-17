@@ -1,5 +1,7 @@
 # Tarot card data: all 78 cards (JSON and CSV)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-taroschenker-tarot-card-data-fc7d27fd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-taroschenker-tarot-card-data-fc7d27fd)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24281832.svg)](https://doi.org/10.5281/zenodo.24281832)
 
 Free, structured data for the 78 tarot cards: names, numbers, suits, ranks, keywords, upright and reversed meanings, yes or no answers, element and astrology, with a public-domain image of each card from the 1909 Rider-Waite-Smith deck.
