@@ -1,6 +1,7 @@
 # Tarot card data: all 78 cards (JSON and CSV)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24281832.svg)](https://doi.org/10.5281/zenodo.24281832)
+[![TaroSchenker/tarot-card-data MCP server](https://glama.ai/mcp/servers/TaroSchenker/tarot-card-data/badges/score.svg)](https://glama.ai/mcp/servers/TaroSchenker/tarot-card-data)
 
 Free, structured data for the 78 tarot cards: names, numbers, suits, ranks, keywords, upright and reversed meanings, yes or no answers, element and astrology, with a public-domain image of each card from the 1909 Rider-Waite-Smith deck.
 
@@ -52,6 +53,13 @@ Tools exposed: `get_tarot_card` (slug or fuzzy name), `search_tarot_cards` (arca
   }
 }
 ```
+
+### Try it on Glama
+
+The server is listed on Glama: [glama.ai/mcp/servers/TaroSchenker/tarot-card-data](https://glama.ai/mcp/servers/TaroSchenker/tarot-card-data). There you can:
+
+- browse its four tools and check its quality score
+- test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before you install anything
 
 ## Starter Templates
 
